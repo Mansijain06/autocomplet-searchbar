@@ -1,5 +1,3 @@
-import React from 'react'
-
 const Input = ({query, setQuery}) => {
 
     function handleChange(e) {

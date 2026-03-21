@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './App.css'
 import Input from './components/Input'
 import List from './components/List'
+import {cacheInstance} from "./utils/cache";
 
 function App() {
   const [query, setQuery] = useState("");
@@ -13,6 +14,13 @@ function App() {
       setSearchList([]);
       return;
     }
+
+    let cached = cacheInstance.get(query);
+    if(cached) {
+      console.log("cached result", cached);
+      setSearchList(cached);
+      return;
+    }
     let timer =  setTimeout(async() => {
       try{
         const data = await fetch(`https://api.datamuse.com/sug?s=${query}`);
@@ -21,6 +29,7 @@ function App() {
         }
         const res = await data.json();
         setSearchList(res);
+        cacheInstance.set(query, res);
         setError(null);
       } catch(err) {
         setError("Something went wrong", err);
