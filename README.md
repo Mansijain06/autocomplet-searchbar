@@ -1,18 +1,60 @@
-# React + Vite
+Autocomplete Search with Debounce + API + Caching
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This single project will improve:
 
-Currently, two official plugins are available:
+✅ Performance optimization
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+✅ Machine coding
 
-## React Compiler
+✅ API handling
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+✅ Architecture thinking
 
-Note: This will impact Vite dev & build performances.
+🟢 Step 1: Basic UI
 
-## Expanding the ESLint configuration
+Input box
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Dropdown suggestions
+
+🟡 Step 2: Debounce (🔥 important)
+
+Wait 300ms before API call
+
+Avoid unnecessary calls
+
+🔵 Step 3: API Integration
+
+Fetch suggestions from API
+
+Handle loading & error states
+
+🔴 Step 4: Caching (🔥 senior-level)
+
+Store previous results
+If user types same query → return cached result
+
+🟣 Step 5: Edge Cases
+
+Empty input
+
+Fast typing
+
+API failure
+
+No results
+
+⚫ Step 6: Performance Optimization
+
+Prevent unnecessary re-renders
+
+Optimize dropdown rendering
+
+🧠 Step 7: Clean Architecture
+
+Custom hook → useSearch
+
+Separate UI & logic
+
+Reusable components
+
+- API -`https://api.datamuse.com/sug?s=${query}`
